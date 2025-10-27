@@ -1,0 +1,19 @@
+@use '@angular/material' as mat;
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.hide-desktop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .hide-desktop {
+    display: inline-flex;
+  }
+}
+
+mat-nav-list a.mat-mdc-list-item {
+  gap: 12px;
+}

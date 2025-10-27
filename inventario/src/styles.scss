@@ -1,0 +1,50 @@
+@use '@angular/material' as mat;
+
+// Material 3 theme configuration using palettes by name
+$indigo: mat.m2-define-palette(mat.$m2-indigo-palette);
+$pink: mat.m2-define-palette(mat.$m2-pink-palette);
+$teal: mat.m2-define-palette(mat.$m2-teal-palette);
+
+$inventario-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $indigo,
+    accent: $pink,
+    tertiary: $teal,
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
+
+@include mat.core();
+@include mat.all-component-themes($inventario-theme);
+
+// Global app styles
+:root {
+  --app-bg: #f7f8fb;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+}
+
+.app-toolbar-title {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 260px;
+}
+
+.content-shell {
+  padding: 16px;
+}
