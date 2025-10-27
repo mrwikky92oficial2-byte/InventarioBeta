@@ -1,0 +1,56 @@
+@use '@angular/material' as mat;
+
+// Material 3 theme configuration
+$inventario-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$indigo-palette,
+    secondary: mat.$pink-palette,
+    tertiary: mat.$teal-palette,
+  ),
+  typography: (
+    brand-family: 'Inter Tight, Inter, Roboto, Arial, sans-serif',
+    plain-family: 'Inter, Roboto, Arial, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+@include mat.core();
+
+// Apply theme to all Material components
+html {
+  @include mat.all-component-themes($inventario-theme);
+}
+
+// Global app styles
+:root {
+  --app-bg: #f7f8fb;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+}
+
+.app-toolbar-title {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 260px;
+}
+
+.content-shell {
+  padding: 16px;
+}
