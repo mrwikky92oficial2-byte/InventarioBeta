@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { DataStoreService } from '../../core/services/data-store.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { NgChartsModule } from 'ng2-charts';
+import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartType } from 'chart.js';
 
 @Component({
   standalone: true,
   selector: 'app-dashboard-page',
-  imports: [CommonModule, MatCardModule, MatIconModule, NgChartsModule],
+  imports: [CommonModule, MatCardModule, MatIconModule, BaseChartDirective],
   template: `
   <div class="grid">
     <mat-card class="stat">
@@ -26,9 +26,9 @@ import { ChartConfiguration, ChartType } from 'chart.js';
     </mat-card>
   </div>
 
-  <mat-card>
+  <mat-card style="height:360px">
     <h3>Stock total por producto</h3>
-    <canvas baseChart [type]="barType" [data]="barData" [options]="barOptions"></canvas>
+    <canvas baseChart [type]="barType" [data]="barData()" [options]="barOptions"></canvas>
   </mat-card>
   `,
   styles: [

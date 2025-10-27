@@ -1,28 +1,22 @@
 @use '@angular/material' as mat;
 
-// Material 3 theme configuration
-$inventario-theme: mat.define-theme((
+// Material 3 theme configuration using palettes by name
+$indigo: mat.m2-define-palette(mat.$m2-indigo-palette);
+$pink: mat.m2-define-palette(mat.$m2-pink-palette);
+$teal: mat.m2-define-palette(mat.$m2-teal-palette);
+
+$inventario-theme: mat.m2-define-light-theme((
   color: (
-    theme-type: light,
-    primary: mat.$indigo-palette,
-    secondary: mat.$pink-palette,
-    tertiary: mat.$teal-palette,
+    primary: $indigo,
+    accent: $pink,
+    tertiary: $teal,
   ),
-  typography: (
-    brand-family: 'Inter Tight, Inter, Roboto, Arial, sans-serif',
-    plain-family: 'Inter, Roboto, Arial, sans-serif',
-  ),
-  density: (
-    scale: 0,
-  )
+  typography: mat.m2-define-typography-config(),
+  density: 0,
 ));
 
 @include mat.core();
-
-// Apply theme to all Material components
-html {
-  @include mat.all-component-themes($inventario-theme);
-}
+@include mat.all-component-themes($inventario-theme);
 
 // Global app styles
 :root {

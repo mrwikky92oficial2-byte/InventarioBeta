@@ -6,6 +6,7 @@ import { LocationsPage } from './features/locations/locations.page';
 import { InventoryPage } from './features/inventory/inventory.page';
 import { TransfersPage } from './features/transfers/transfers.page';
 import { PurchasesPage } from './features/purchases/purchases.page';
+import { ReceptionsPage } from './features/receptions/receptions.page';
 
 @Component({
   selector: 'app-page-shell',
@@ -37,6 +38,6 @@ export const routes: Routes = [
   { path: 'inventario', component: InventoryPage },
   { path: 'transferencias', component: TransfersPage },
   { path: 'compras', component: PurchasesPage },
-  { path: 'recepciones', component: RecepcionesPage },
+  { path: 'recepciones', component: ReceptionsPage },
   { path: '**', redirectTo: 'dashboard' }
 ];

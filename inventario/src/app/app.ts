@@ -18,7 +18,7 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
     MatListModule
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
   providers: [provideCharts(withDefaultRegisterables())]
 })
 export class App {

@@ -76,9 +76,12 @@ export class InventoryPage {
     const locations = this.store.locations();
     const inv = this.store.inventory();
     return products.map(p => {
-      const byLocation = locations
-        .map(l => ({ id: l.id, name: l.name, qty: inv.filter(r => r.productId === p.id && (!this.locationId || r.locationId === this.locationId ? r.locationId === (this.locationId || r.locationId) : true)).filter(r => !this.locationId || r.locationId === this.locationId).reduce((s, r) => s + r.quantity, 0) }))
-        .filter(x => x.qty > 0);
+      const byLocation = locations.map(l => {
+        const qty = inv
+          .filter(r => r.productId === p.id && r.locationId === l.id)
+          .reduce((s, r) => s + r.quantity, 0);
+        return { id: l.id, name: l.name, qty };
+      }).filter(x => x.qty > 0 && (!this.locationId || x.id === this.locationId));
       const total = byLocation.reduce((s, x) => s + x.qty, 0);
       return { sku: p.sku, name: p.name, minQty: p.minQty, maxQty: p.maxQty, total, byLocation };
     });
